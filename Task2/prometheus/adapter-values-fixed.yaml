@@ -1,0 +1,23 @@
+prometheus:
+  url: http://prometheus.monitoring.svc.cluster.local
+  port: 9090
+
+rbac:
+  create: true
+
+# Увеличиваем таймауты для медленных запросов
+apiVersionOpts:
+  timeout: 60s
+
+rules:
+  custom:
+  # Упрощённый запрос: без sum() и rate() для теста
+  - seriesQuery: 'http_requests_total{namespace="default",pod!=""}'
+    resources:
+      overrides:
+        namespace: {resource: "namespace"}
+        pod: {resource: "pod"}
+    name:
+      matches: "^(.*)_total"
+      as: "${1}_per_second"
+    metricsQuery: '<<.Series>>{<<.LabelMatchers>>}'
