@@ -1,0 +1,11 @@
+NAME                                   READY   STATUS    RESTARTS   AGE     IP            NODE       NOMINATED NODE   READINESS GATES
+insuretech-test-app-84b8cdfc74-4lp25   1/1     Running   0          115s    10.244.0.13   minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-62wnm   1/1     Running   0          3m56s   10.244.0.8    minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-68jpk   1/1     Running   0          4m26s   10.244.0.6    minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-6qzmd   1/1     Running   0          115s    10.244.0.14   minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-fddr2   1/1     Running   0          2m55s   10.244.0.9    minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-fklb2   1/1     Running   0          2m55s   10.244.0.11   minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-qx5f2   1/1     Running   0          3m56s   10.244.0.7    minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-rcg5d   1/1     Running   0          12m     10.244.0.5    minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-v4pgb   1/1     Running   0          115s    10.244.0.12   minikube   <none>           <none>
+insuretech-test-app-84b8cdfc74-wtbjk   1/1     Running   0          2m55s   10.244.0.10   minikube   <none>           <none>

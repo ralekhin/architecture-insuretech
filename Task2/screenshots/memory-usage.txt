@@ -1,0 +1,11 @@
+NAME                                   CPU(cores)   MEMORY(bytes)   
+insuretech-test-app-84b8cdfc74-4lp25   4m           21Mi            
+insuretech-test-app-84b8cdfc74-62wnm   3m           21Mi            
+insuretech-test-app-84b8cdfc74-68jpk   4m           21Mi            
+insuretech-test-app-84b8cdfc74-6qzmd   3m           21Mi            
+insuretech-test-app-84b8cdfc74-fddr2   4m           21Mi            
+insuretech-test-app-84b8cdfc74-fklb2   4m           21Mi            
+insuretech-test-app-84b8cdfc74-qx5f2   3m           21Mi            
+insuretech-test-app-84b8cdfc74-rcg5d   22m          22Mi            
+insuretech-test-app-84b8cdfc74-v4pgb   4m           21Mi            
+insuretech-test-app-84b8cdfc74-wtbjk   3m           21Mi            

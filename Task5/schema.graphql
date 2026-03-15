@@ -1,0 +1,134 @@
+# ===== ТИПЫ ДАННЫХ =====
+
+"""
+Основная информация о клиенте
+"""
+type Client {
+    """Уникальный идентификатор клиента"""
+    id: ID!
+
+    """Полное имя клиента"""
+    name: String!
+
+    """Возраст клиента в годах"""
+    age: Int!
+
+    """Список документов клиента"""
+    documents(
+        """Максимальное количество документов для возврата"""
+        limit: Int = 50,
+        """Смещение для пагинации"""
+        offset: Int = 0,
+        """Фильтр по типу документа"""
+        type: DocumentType
+    ): [Document!]!
+
+    """Список родственников клиента"""
+    relatives(
+        """Максимальное количество родственников для возврата"""
+        limit: Int = 50,
+        """Смещение для пагинации"""
+        offset: Int = 0,
+        """Фильтр по типу родства"""
+        relationType: RelationType
+    ): [Relative!]!
+}
+
+"""
+Документ клиента
+"""
+type Document {
+    """Уникальный идентификатор документа"""
+    id: ID!
+
+    """Тип документа"""
+    type: DocumentType!
+
+    """Серия и номер документа"""
+    number: String!
+
+    """Дата выдачи документа (формат ISO 8601)"""
+    issueDate: String
+
+    """Дата окончания действия документа (формат ISO 8601)"""
+    expiryDate: String
+}
+
+"""
+Родственник клиента
+"""
+type Relative {
+    """Уникальный идентификатор родственника"""
+    id: ID!
+
+    """Тип родства"""
+    relationType: RelationType!
+
+    """Полное имя родственника"""
+    name: String!
+
+    """Возраст родственника в годах"""
+    age: Int
+}
+
+"""
+Перечисление типов документов
+"""
+enum DocumentType {
+    PASSPORT
+    DRIVERS_LICENSE
+    SNILS
+    INN
+    OTHER
+}
+
+"""
+Перечисление типов родства
+"""
+enum RelationType {
+    SPOUSE
+    CHILD
+    PARENT
+    SIBLING
+    OTHER
+}
+
+# ===== ЗАПРОСЫ (QUERIES) =====
+
+type Query {
+    """
+    Получить информацию о клиенте по ID
+
+    Пример использования:
+    - Запросить только базовые поля: { client(id: "123") { name } }
+    - Запросить клиента с документами: { client(id: "123") { name documents { number } } }
+    - Запросить всё: { client(id: "123") { name age documents { ... } relatives { ... } } }
+    """
+    client(
+        """Уникальный идентификатор клиента"""
+        id: ID!
+    ): Client
+}
+
+# ===== МУТАЦИИ (опционально, для будущего расширения) =====
+
+type Mutation {
+    """
+    Создать нового клиента
+    """
+    createClient(
+        name: String!
+        age: Int!
+    ): Client!
+
+    """
+    Добавить документ клиенту
+    """
+    addDocumentToClient(
+        clientId: ID!
+        type: DocumentType!
+        number: String!
+        issueDate: String
+        expiryDate: String
+    ): Document!
+}
